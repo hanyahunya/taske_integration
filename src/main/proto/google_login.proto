@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package social_login;
+
+option java_multiple_files = true;
+
+service SocialLoginService {
+  rpc SocialLogin (LoginRequest) returns (google.protobuf.Empty);
+}
+
+message LoginRequest {
+  string provider = 1;
+
+  string authorization_code = 2;
+}

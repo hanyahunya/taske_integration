@@ -1,4 +1,5 @@
-
+server:
+  port: 8082
 
 spring:
   application.name: integration
@@ -33,4 +34,14 @@ spring:
         spring.json.use.type.headers: true
   # gRPC
   grpc:
-    server.port: 9090
+    server.port: 9091
+
+crypto:
+  secret-key: ${TASKE_INTEGRATION_CRYPTO_SECRET}
+
+oauth2:
+  google:
+    client-id: ${TASKE_GOOGLE_CLIENT_ID}
+    client-secret: ${TASKE_GOOGLE_CLIENT_SECRET}
+    redirect-uri: http://localhost:3000/oauth2/callback/google
+    grant-type: authorization_code
