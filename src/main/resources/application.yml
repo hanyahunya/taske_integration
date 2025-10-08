@@ -23,7 +23,7 @@ spring:
       properties:
         spring.json.add.type.headers: true
     consumer:
-      group-id: auth-group
+      group-id: integration-group
       key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       auto-offset-reset: earliest
