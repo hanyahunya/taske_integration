@@ -1,5 +1,5 @@
 server:
-  port: 8082
+  port: 8080
 
 spring:
   application.name: integration
@@ -8,15 +8,21 @@ spring:
     url: ${TASKE_INTEGRATION_DB_URL}
     username: ${TASKE_INTEGRATION_DB_USERNAME}
     password: ${TASKE_INTEGRATION_DB_PASSWORD}
+  #  jpa:
+  #    database-platform: org.hibernate.dialect.MySQL8Dialect
+  #    hibernate:
+  #      ddl-auto: update
+  #    generate-ddl: true
+  #    show-sql: false
   jpa:
     database-platform: org.hibernate.dialect.MySQL8Dialect
     hibernate:
-      ddl-auto: update
-    generate-ddl: true
+      ddl-auto: none
+    generate-ddl: false
     show-sql: false
   # kafka
   kafka:
-    bootstrap-servers: localhost:29092
+    bootstrap-servers: ${KAFKA_HOST}:${KAFKA_PORT}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -34,7 +40,7 @@ spring:
         spring.json.use.type.headers: true
   # gRPC
   grpc:
-    server.port: 9091
+    server.port: 9090
 
 crypto:
   secret-key: ${TASKE_INTEGRATION_CRYPTO_SECRET}
@@ -43,5 +49,5 @@ oauth2:
   google:
     client-id: ${TASKE_GOOGLE_CLIENT_ID}
     client-secret: ${TASKE_GOOGLE_CLIENT_SECRET}
-    redirect-uri: http://localhost:3000/oauth2/callback/google
+    redirect-uri: ${FRONT_URL}${GOOGLE_REDIRECT}
     grant-type: authorization_code
